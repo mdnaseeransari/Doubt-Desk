@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { authApi, TOKEN_KEY } from '../api/api'
+import { ApiError, authApi, TOKEN_KEY } from '../api/api'
 import { AuthContext } from './context'
 
 export function AuthProvider({ children }) {
@@ -20,8 +20,10 @@ export function AuthProvider({ children }) {
       .then(({ user: currentUser }) => {
         if (active) setUser(currentUser)
       })
-      .catch(() => {
-        localStorage.removeItem(TOKEN_KEY)
+      .catch((error) => {
+        if (error instanceof ApiError && error.status === 401) {
+          localStorage.removeItem(TOKEN_KEY)
+        }
         if (active) setUser(null)
       })
       .finally(() => {

@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { doubtApi } from '../api/api'
 import DoubtCard from '../components/DoubtCard'
+import { SUBJECTS } from '../components/doubtOptions.js'
 import { useAuth } from '../context/useAuth'
 
 const EMPTY_COUNTS = { open: 0, answered: 0, resolved: 0 }
 const STATUSES = ['all', 'open', 'answered', 'resolved']
-const SUBJECTS = ['DSA', 'DBMS', 'OS', 'Web Development', 'Maths', 'Other']
 
 function fetchDashboard(filters) {
   return Promise.all([

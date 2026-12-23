@@ -114,7 +114,7 @@ async function updateOpenDoubt(req, res, next) {
       student: req.user._id,
       status: 'open'
     }, { $set: updates }, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true
     });
 
@@ -162,7 +162,7 @@ async function answerOpenDoubt(req, res, next) {
         status: 'answered'
       }
     }, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true
     }).populate('student', 'name').populate('answer.teacher', 'name');
 
@@ -188,7 +188,7 @@ async function resolveAnsweredDoubt(req, res, next) {
     }, {
       $set: { status: 'resolved' }
     }, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true
     }).populate('student', 'name').populate('answer.teacher', 'name');
 

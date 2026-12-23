@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const { rateLimit } = require('express-rate-limit');
 const authRoutes = require('./routes/authRoutes');
+const doubtRoutes = require('./routes/doubtRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -40,6 +41,7 @@ function createAuthRateLimit() {
 app.use('/api/auth/register', createAuthRateLimit());
 app.use('/api/auth/login', createAuthRateLimit());
 app.use('/api/auth', authRoutes);
+app.use('/api/doubts', doubtRoutes);
 
 app.use((req, res, next) => {
   const error = new Error('Route not found');

@@ -4,25 +4,10 @@ import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import Dashboard from './pages/Dashboard'
+import DoubtDetail from './pages/DoubtDetail'
+import DoubtFormPage from './pages/DoubtFormPage'
 import './App.css'
-
-function Dashboard() {
-  const { user } = useAuth()
-
-  return (
-    <main className="dashboard">
-      <section className="welcome-card">
-        <span className="eyebrow">DOUBT DESK</span>
-        <h1>Welcome, {user.name}</h1>
-        <p>Your account is ready. Doubt management is coming up next.</p>
-        <div className="welcome-note">
-          <span className="status-dot" />
-          Signed in as {user.role}
-        </div>
-      </section>
-    </main>
-  )
-}
 
 function App() {
   const { loading } = useAuth()
@@ -42,14 +27,10 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/doubts/new" element={<ProtectedRoute roles={['student']}><DoubtFormPage mode="create" /></ProtectedRoute>} />
+        <Route path="/doubts/:id/edit" element={<ProtectedRoute roles={['student']}><DoubtFormPage mode="edit" /></ProtectedRoute>} />
+        <Route path="/doubts/:id" element={<ProtectedRoute><DoubtDetail /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>

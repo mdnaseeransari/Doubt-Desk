@@ -21,6 +21,7 @@ function Navbar() {
           {user ? (
             <>
               <NavLink to="/" end>Dashboard</NavLink>
+              {user.role === 'student' && <NavLink to="/doubts/new">Ask a doubt</NavLink>}
               <span className="nav-user">{user.name}</span>
               <button className="nav-logout" type="button" onClick={handleLogout}>Log out</button>
             </>

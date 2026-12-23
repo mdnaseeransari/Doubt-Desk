@@ -54,4 +54,38 @@ export const authApi = {
   me: (token) => apiRequest('/auth/me', { token }),
 }
 
+export const doubtApi = {
+  list: (filters = {}) => {
+    const query = new URLSearchParams()
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value !== '' && value !== undefined && value !== null) {
+        query.set(key, value)
+      }
+    })
+    const suffix = query.size ? `?${query.toString()}` : ''
+    return apiRequest(`/doubts${suffix}`)
+  },
+  stats: () => apiRequest('/doubts/stats'),
+  get: (id) => apiRequest(`/doubts/${encodeURIComponent(id)}`),
+  create: (doubt) => apiRequest('/doubts', {
+    method: 'POST',
+    body: JSON.stringify(doubt),
+  }),
+  update: (id, changes) => apiRequest(`/doubts/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(changes),
+  }),
+  delete: (id) => apiRequest(`/doubts/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  }),
+  answer: (id, body) => apiRequest(`/doubts/${encodeURIComponent(id)}/answer`, {
+    method: 'POST',
+    body: JSON.stringify({ body }),
+  }),
+  resolve: (id) => apiRequest(`/doubts/${encodeURIComponent(id)}/resolve`, {
+    method: 'PATCH',
+    body: JSON.stringify({}),
+  }),
+}
+
 export { TOKEN_KEY }
